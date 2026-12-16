@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Bibick Shpilya — Half Punch Visuals</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{background:#090512;color:#f3e8ff;background-image:radial-gradient(circle at 18% 15%,rgba(123,44,191,.24),transparent 45%),radial-gradient(circle at 82% 85%,rgba(157,78,221,.18),transparent 45%);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 8%;border-bottom:1px solid rgba(157,78,221,.2);backdrop-filter:blur(8px);position:sticky;top:0;z-index:50}
+.logo{font-size:1.45rem;font-weight:900;background:linear-gradient(90deg,#e0aaff,#9d4edd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+nav a{color:#a688c7;text-decoration:none;margin-left:20px;font-size:.95rem;transition:.2s}
+nav a:hover{color:#fff}
+.hero{text-align:center;padding:55px 20px 30px;max-width:780px;margin:0 auto}
+.badge{display:inline-block;padding:6px 14px;background:rgba(157,78,221,.15);border:1px solid #9d4edd;border-radius:50px;color:#c77dff;font-size:.85rem;margin-bottom:15px;box-shadow:0 0 15px rgba(157,78,221,.25)}
+.hero h1{font-size:2.85rem;margin-bottom:15px;line-height:1.15}
+.hero span{color:#c77dff;text-shadow:0 0 28px rgba(157,78,221,.65)}
+.hero p{color:#a688c7;margin-bottom:26px;font-size:1.05rem;line-height:1.5}
+.btn{display:inline-block;padding:13px 30px;background:linear-gradient(135deg,#7b2cbf,#9d4edd);color:#fff;font-weight:700;border-radius:12px;text-decoration:none;border:none;cursor:pointer;box-shadow:0 6px 25px rgba(157,78,221,.5);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(157,78,221,.8)}
+h2{font-size:1.95rem;margin-bottom:30px;text-align:center}
+.pricing{max-width:1000px;margin:20px auto 65px;padding:0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;align-items:center}
+.card{background:#130b24;border:1px solid rgba(157,78,221,.3);border-radius:20px;padding:28px 20px;position:relative;transition:.3s;text-align:center}
+.card:hover{transform:translateY(-5px);border-color:#c77dff}
+.card.top{border:2px solid #c77dff;box-shadow:0 0 35px rgba(157,78,221,.35);padding:38px 20px}
+.tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#c77dff;color:#090512;font-weight:800;font-size:.75rem;padding:4px 12px;border-radius:20px}
+.price{font-size:2.5rem;font-weight:900;margin:12px 0}
+.price span{font-size:.95rem;color:#a688c7;font-weight:400}
+ul{list-style:none;text-align:left;margin-bottom:22px;padding:0 10px}
+li{margin-bottom:9px;color:#a688c7;font-size:.92rem}
+li::before{content:"✦ ";color:#c77dff}
+.demo-sec{max-width:620px;margin:0 auto 65px;padding:0 20px}
+.gui-box{background:#0f081d;border:1.5px solid #9d4edd;border-radius:16px;box-shadow:0 10px 45px rgba(157,78,221,.28);overflow:hidden}
+.gui-head{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;background:#1b0f35;border-bottom:1px solid rgba(157,78,221,.25)}
+.gui-title{font-weight:800;font-size:.95rem;color:#e0aaff}
+.gui-tabs{display:flex;gap:8px}
+.tab-btn{background:transparent;border:1px solid transparent;color:#a688c7;padding:5px 12px;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:600;transition:.2s}
+.tab-btn.active{background:rgba(157,78,221,.25);border-color:#9d4edd;color:#fff}
+.gui-body{padding:16px 18px}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;background:#140c26;border:1px solid rgba(157,78,221,.18);border-radius:10px;margin-bottom:10px}
+.opt:last-child{margin-bottom:0}
+.opt-info b{display:block;font-size:.92rem;color:#f3e8ff}
+.opt-info small{color:#8c6eb0;font-size:.78rem}
+.switch{position:relative;width:44px;height:24px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#261647;border-radius:20px;cursor:pointer;transition:.25s}
+.slider:before{content:"";position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#a688c7;border-radius:50%;transition:.25s}
+input:checked+.slider{background:#9d4edd;box-shadow:0 0 12px rgba(157,78,221,.75)}
+input:checked+.slider:before{transform:translateX(20px);background:#fff}
+
+/* Сравнение До/После (Vector SVG) */
+.cmp-sec{max-width:780px;margin:0 auto 80px;padding:0 20px}
+.cmp-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:2px solid #9d4edd;box-shadow:0 0 40px rgba(157,78,221,.35);user-select:none;cursor:ew-resize;touch-action:none;background:#090512}
+.cmp-wrap svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#vis-svg{clip-path:inset(0 0 0 50%)}
+#cmp-line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#e0aaff;box-shadow:0 0 16px #c77dff;transform:translateX(-50%);pointer-events:none;z-index:5}
+#cmp-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#9d4edd;border:2px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.95rem;box-shadow:0 0 22px #9d4edd}
+.lbl-l,.lbl-r{position:absolute;top:14px;padding:5px 12px;border-radius:8px;font-size:.78rem;font-weight:800;z-index:4;pointer-events:none}
+.lbl-l{left:14px;background:rgba(15,23,42,.75);color:#e2e8f0;border:1px solid rgba(255,255,255,.25)}
+.lbl-r{right:14px;background:rgba(123,44,191,.88);color:#fff;border:1px solid #e0aaff;box-shadow:0 0 15px rgba(157,78,221,.7)}
+
+.modal-bg{position:fixed;inset:0;background:rgba(5,2,10,.85);display:none;justify-content:center;align-items:center;z-index:200;padding:20px}
+.modal{background:#130b24;border:1px solid #c77dff;border-radius:18px;padding:26px;max-width:380px;width:100%;text-align:center}
+.modal input{width:100%;padding:12px;margin:14px 0;border-radius:10px;border:1px solid #9d4edd;background:#090512;color:#fff;outline:none}
+.close{background:none;border:none;color:#a688c7;margin-top:12px;cursor:pointer;width:100%}
+footer{text-align:center;padding:20px;color:#a688c7;font-size:.82rem;border-top:1px solid rgba(157,78,221,.15)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">BIBICK SHPILYA</div>
+  <nav><a href="#pricing">Тарифы</a><a href="#gui">GUI</a><a href="#compare">Сравнение</a></nav>
+</header>
+
+<section class="hero">
+  <div class="badge">Roblox • Half Punch Visuals v2.4</div>
+  <h1>Лучшие визуалы для <span>Half Punch</span></h1>
+  <p>Кастомные эффекты ударов, фиолетовые трейлы, подсветка хитбоксов и чистый HUD без просадок FPS.</p>
+  <a href="#pricing" class="btn">Купить доступ</a>
+</section>
+
+<section class="pricing" id="pricing">
+  <h2>Тарифы Bibick Shpilya</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Месяц</h3>
+      <div class="price">100 ₽ <span>/ 30 дней</span></div>
+      <ul><li>Все визуалы для Half Punch</li><li>Готовые фиолетовые конфиги</li><li>Обновления под патчи игры</li></ul>
+      <button class="btn" style="width:100%" onclick="buy('Месяц','100 ₽')">Купить за 100 ₽</button>
+    </div>
+    <div class="card top">
+      <div class="tag">ХИТ</div>
+      <h3>Навсегда</h3>
+      <div class="price">500 ₽ <span>/ навсегда</span></div>
+      <ul><li>Вечный доступ без продлений</li><li>Приватные эффекты и кастом паки</li><li>Роль в Discord + бета-тест</li></ul>
+      <button class="btn" style="width:100%" onclick="buy('Навсегда','500 ₽')">Купить за 500 ₽</button>
+    </div>
+    <div class="card">
+      <h3>Сезон</h3>
+      <div class="price">300 ₽ <span>/ 90 дней</span></div>
+      <ul><li>Доступ на весь сезон</li><li>Пак топ-конфигов комьюнити</li><li>Поддержка 24/7</li></ul>
+      <button class="btn" style="width:100%" onclick="buy('Сезон','300 ₽')">Купить за 300 ₽</button>
+    </div>
+  </div>
+</section>
+
+<section class="demo-sec" id="gui">
+  <h2>Потыкай меню прямо на сайте</h2>
+  <div class="gui-box">
+    <div class="gui-head">
+      <div class="gui-title">✦ Bibick Shpilya | Half Punch</div>
+      <div class="gui-tabs">
+        <button type="button" class="tab-btn active" onclick="tab('v',this)">Visuals</button>
+        <button type="button" class="tab-btn" onclick="tab('e',this)">Effects & HUD</button>
+      </div>
+    </div>
+    <div class="gui-body">
+      <div id="v">
+        <div class="opt"><div class="opt-info"><b>Punch Trail</b><small>Неоновый фиолетовый след за кулаком</small></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+        <div class="opt"><div class="opt-info"><b>Enemy Chams / ESP</b><small>Подсветка силуэтов игроков сквозь стены</small></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+        <div class="opt"><div class="opt-info"><b>Hitbox Visualizer</b><small>Отображение радиуса удара в Half Punch</small></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+      </div>
+      <div id="e" style="display:none">
+        <div class="opt"><div class="opt-info"><b>Hit Particles</b><small>Искры и вспышки при попадании по врагу</small></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+        <div class="opt"><div class="opt-info"><b>Target HUD</b><small>Окно с HP и дистанцией до цели</small></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+        <div class="opt"><div class="opt-info"><b>China Hat & Aura</b><small>Светящееся кольцо вокруг персонажа</small></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cmp-sec" id="compare">
+  <h2>Сравни: Vanilla vs Bibick Shpilya</h2>
+  <div class="cmp-wrap" id="scene-box" onmousemove="moveCmp(event)" ontouchmove="moveCmp(event)">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="skyV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient>
+      </defs>
+      <rect width="800" height="450" fill="url(#skyV)"/>
+      <circle cx="670" cy="75" r="35" fill="#fde047"/>
+      <rect y="312" width="800" height="138" fill="#4ade80"/>
+      <rect x="65" y="130" width="65" height="182" fill="#cbd5e1" stroke="#94a3b8" stroke-width="3"/>
+      <rect x="670" y="115" width="75" height="197" fill="#cbd5e1" stroke="#94a3b8" stroke-width="3"/>
+      <rect x="230" y="198" width="36" height="36" rx="4" fill="#fde047"/>
+      <rect x="223" y="236" width="50" height="52" rx="4" fill="#2563eb"/>
+      <rect x="226" y="288" width="19" height="24" fill="#16a34a"/>
+      <rect x="251" y="288" width="19" height="24" fill="#16a34a"/>
+      <rect x="275" y="242" width="46" height="15" rx="4" fill="#fde047"/>
+      <rect x="520" y="198" width="36" height="36" rx="4" fill="#fde047"/>
+      <rect x="513" y="236" width="50" height="52" rx="4" fill="#dc2626"/>
+      <rect x="516" y="288" width="19" height="24" fill="#1e293b"/>
+      <rect x="541" y="288" width="19" height="24" fill="#1e293b"/>
+    </svg>
+    <svg id="vis-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#090314"/><stop offset="100%" stop-color="#2e1065"/></linearGradient>
+        <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9d4edd" stop-opacity="0.1"/><stop offset="100%" stop-color="#e0aaff" stop-opacity="0.9"/></linearGradient>
+      </defs>
+      <rect width="800" height="450" fill="url(#skyB)"/>
+      <circle cx="670" cy="75" r="38" fill="#c77dff" opacity="0.85"/>
+      <circle cx="670" cy="75" r="65" fill="#9d4edd" opacity="0.25"/>
+      <rect y="312" width="800" height="138" fill="#140926"/>
+      <line x1="0" y1="312" x2="800" y2="312" stroke="#c77dff" stroke-width="3"/>
+      <rect x="65" y="130" width="65" height="182" fill="#1b0d33" stroke="#7b2cbf" stroke-width="2"/>
+      <rect x="670" y="115" width="75" height="197" fill="#1b0d33" stroke="#7b2cbf" stroke-width="2"/>
+      <polygon points="248,180 218,198 278,198" fill="#c77dff" stroke="#fff" stroke-width="1.5"/>
+      <ellipse cx="248" cy="312" rx="44" ry="10" fill="none" stroke="#e0aaff" stroke-width="2.5"/>
+      <rect x="230" y="198" width="36" height="36" rx="4" fill="#9d4edd"/>
+      <rect x="223" y="236" width="50" height="52" rx="4" fill="#5a189a" stroke="#e0aaff" stroke-width="1.5"/>
+      <rect x="226" y="288" width="19" height="24" fill="#3c096c"/>
+      <rect x="251" y="288" width="19" height="24" fill="#3c096c"/>
+      <polygon points="285,232 495,212 495,282 285,262" fill="url(#trail)"/>
+      <rect x="275" y="242" width="46" height="15" rx="4" fill="#e0aaff"/>
+      <circle cx="538" cy="252" r="68" fill="rgba(157,78,221,.22)" stroke="#e0aaff" stroke-width="2" stroke-dasharray="6 4"/>
+      <rect x="520" y="198" width="36" height="36" rx="4" fill="rgba(199,125,255,.4)"/>
+      <rect x="513" y="236" width="50" height="52" rx="4" fill="rgba(157,78,221,.38)" stroke="#fff" stroke-width="2"/>
+      <rect x="516" y="288" width="19" height="24" fill="rgba(157,78,221,.38)" stroke="#fff" stroke-width="1.5"/>
+      <rect x="541" y="288" width="19" height="24" fill="rgba(157,78,221,.38)" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="485" cy="215" r="3.5" fill="#fff"/>
+      <circle cx="502" cy="268" r="4" fill="#fff"/>
+      <circle cx="472" cy="248" r="3" fill="#fff"/>
+      <rect x="565" y="125" width="150" height="46" rx="8" fill="#140929" stroke="#c77dff"/>
+      <text x="576" y="144" fill="#fff" font-size="12" font-weight="bold">Target: Player2</text>
+      <rect x="576" y="152" width="128" height="8" rx="4" fill="#2d1657"/>
+      <rect x="576" y="152" width="90" height="8" rx="4" fill="#c77dff"/>
+    </svg>
+    <span class="lbl-l">Vanilla Half Punch</span>
+    <span class="lbl-r">Bibick Shpilya ON</span>
+    <div id="cmp-line"><div id="cmp-knob">⇄</div></div>
+  </div>
+</section>
+
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3 id="m-title">Оформление</h3>
+    <p style="color:#a688c7;font-size:.9rem;margin-top:8px">Введи ник в Roblox или Telegram:</p>
+    <input type="text" id="nick" placeholder="@username или ник">
+    <button type="button" class="btn" style="width:100%" onclick="pay()">Оплатить</button>
+    <button type="button" class="close" onclick="document.getElementById('modal').style.display='none'">Закрыть</button>
+  </div>
+</div>
+
+<footer>© 2026 Bibick Shpilya • Half Punch Visuals</footer>
+
+<script>
+function tab(id,b){
+  document.getElementById('v').style.display='none';
+  document.getElementById('e').style.display='none';
+  document.querySelectorAll('.tab-btn').forEach(function(x){x.classList.remove('active');});
+  document.getElementById(id).style.display='block';
+  b.classList.add('active');
+}
+function buy(n,p){
+  document.getElementById('m-title').innerText=n+' — '+p;
+  document.getElementById('modal').style.display='flex';
+}
+function pay(){
+  var v=document.getElementById('nick').value.trim();
+  if(!v)return alert('Введи ник!');
+  alert('Заявка для '+v+' создана!');
+  document.getElementById('modal').style.display='none';
+}
+function moveCmp(e){
+  var box=document.getElementById('scene-box').getBoundingClientRect();
+  var cx=e.touches?e.touches[0].clientX:e.clientX;
+  var pct=Math.max(0,Math.min(100,((cx-box.left)/box.width)*100));
+  document.getElementById('vis-svg').style.clipPath='inset(0 0 0 '+pct+'%)';
+  document.getElementById('cmp-line').style.left=pct+'%';
+}
+</script>
+</body>
+</html>
